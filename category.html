@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雲朵分類</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const params = new URLSearchParams(window.location.search);
+            const category = params.get("category");
+            document.getElementById("category-title").textContent = category + "分類";
+
+            const cloudData = {
+                "高雲": [
+                    { name: "卷雲（Cirrus, Ci）", img: "images/卷雲.jpg", desc: "細長絲狀，常見於晴天。", link: "articles/cirrus.html" },
+                    { name: "卷積雲（Cirrocumulus, Cc）", img: "images/卷積雲.jpg", desc: "小塊狀，類似魚鱗。", link: "articles/cirrocumulus.html" },
+                    { name: "卷層雲（Cirrostratus, Cs）", img: "images/卷層雲.jpg", desc: "薄雲層，可導致日暈。", link: "articles/cirrostratus.html" }
+                ],
+                "中雲": [
+                    { name: "高積雲（Altocumulus, Ac）", img: "images/高積雲.jpg", desc: "灰白色波浪雲。", link: "articles/altocumulus.html" },
+                    { name: "高層雲（Altostratus, As）", img: "images/高層雲.jpg", desc: "大片灰雲，遮擋陽光。", link: "articles/altostratus.html" }
+                ],
+                "低雲": [
+                    { name: "層雲（Stratus, St）", img: "images/層雲.jpg", desc: "低空霧狀雲，天氣陰暗。", link: "articles/stratus.html" },
+                    { name: "層積雲（Stratocumulus, Sc）", img: "images/層積雲.jpg", desc: "大塊起伏雲，可能降水。", link: "articles/stratocumulus.html" },
+                    { name: "積雲（Cumulus, Cu）", img: "images/積雲.jpg", desc: "好天氣雲，但可能變雷雨雲。", link: "articles/cumulus.html" },
+                    { name: "積雨雲（Cumulonimbus, Cb）", img: "images/積雨雲.jpg", desc: "雷雨雲，帶來暴雨和雷電。", link: "articles/cumulonimbus.html" }
+                ]
+            };
+
+            const cloudList = document.getElementById("cloud-list");
+            cloudList.innerHTML = "";
+
+            if (cloudData[category]) {
+                cloudData[category].forEach(cloud => {
+                    cloudList.innerHTML += `
+                        <article class="cloud-item">
+                            <a href="${cloud.link}">
+                                <img src="${cloud.img}" alt="${cloud.name}">
+                                <h3>${cloud.name}</h3>
+                            </a>
+                            <p>${cloud.desc}</p>
+                        </article>
+                    `;
+                });
+            } else {
+                cloudList.innerHTML = "<p>❌ 無此分類。</p>";
+            }
+        });
+    </script>
+</head>
+<body>
+    <header>
+        <h1 id="category-title"></h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">🏠 首頁</a></li>
+                <li><a href="category.html?category=高雲">🌤 高雲</a></li>
+                <li><a href="category.html?category=中雲">⛅ 中雲</a></li>
+                <li><a href="category.html?category=低雲">🌥 低雲</a></li>
+                <li><a href="about.html">📖 關於Blog</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2 id="category-title"></h2>
+        <section class="cloud-grid" id="cloud-list"></section>
+    </main>
+<audio id="background-music" autoplay loop style="display:none;">
+    <source src="music/background-music.mp3" type="audio/mp3">
+    您的瀏覽器不支持音頻播放。
+</audio>
+
+<!-- 引用外部音訊控制腳本 -->
+<script src="audio.js"></script>
+
+    <footer>
+        <p>&copy; 2025 雲朵部落格 | 所有權利保留</p>
+    </footer>
+</body>
+</html>
